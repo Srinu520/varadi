@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Acme Prep | GRE & TOEFL Coaching</title>
+  <meta name="description" content="Professional GRE & TOEFL preparation: expert coaching, mock tests, study plans, and proven results. Book a free demo class today." />
+  <meta name="keywords" content="GRE coaching, TOEFL coaching, GRE preparation, TOEFL preparation, mock tests, study plans" />
+  <meta name="author" content="Acme Prep" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0b1020; --muted:#121735; --card:#0f1530; --text:#eef1ff; --sub:#a9b1d6; --accent:#7c3aed; --accent-2:#06b6d4; --ok:#16a34a; --warn:#f59e0b; --err:#ef4444;
+    }
+    html,body{margin:0;padding:0;font-family:Inter,system-ui,Segoe UI,Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--text);}
+    a{color:var(--accent-2);text-decoration:none}
+    img{max-width:100%;height:auto;border-radius:12px}
+    .container{max-width:1200px;margin:0 auto;padding:0 20px}
+    header{position:sticky;top:0;z-index:50;background:rgba(11,16,32,.8);backdrop-filter:saturate(180%) blur(10px);border-bottom:1px solid rgba(255,255,255,.06)}
+    .nav{display:flex;align-items:center;justify-content:space-between;padding:14px 0}
+    .logo{display:flex;gap:10px;align-items:center;font-weight:800}
+    .logo-badge{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--accent),var(--accent-2));display:grid;place-items:center;font-weight:800}
+    .nav a{margin:0 10px;color:var(--sub)}
+    .btn{display:inline-flex;align-items:center;gap:.5rem;border:1px solid rgba(255,255,255,.1);padding:.75rem 1rem;border-radius:14px;background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02));color:var(--text);font-weight:600}
+    .btn.primary{background:linear-gradient(135deg,var(--accent),var(--accent-2));border:none}
+    .btn.ghost{background:transparent}
+    .hero{padding:80px 0;background:
+      radial-gradient(1200px 500px at 80% -20%,rgba(124,58,237,.25),transparent),
+      radial-gradient(1000px 500px at -10% 10%,rgba(6,182,212,.18),transparent)
+    }
+    .hero h1{font-size:clamp(32px,6vw,56px);line-height:1.05;margin:0 0 14px}
+    .hero p{color:var(--sub);font-size:clamp(16px,2.2vw,20px);max-width:850px}
+    .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:28px}
+    .kpi{background:var(--card);border:1px solid rgba(255,255,255,.06);padding:18px;border-radius:16px}
+    .grid{display:grid;gap:24px}
+    .cards-3{grid-template-columns:repeat(3,1fr)}
+    .cards-2{grid-template-columns:repeat(2,1fr)}
+    .section{padding:70px 0;border-top:1px solid rgba(255,255,255,.06)}
+    h2{font-size:clamp(26px,4vw,36px);margin:0 0 8px}
+    .muted{color:var(--sub)}
+    .card{background:var(--card);border:1px solid rgba(255,255,255,.06);padding:20px;border-radius:16px}
+    .chip{display:inline-block;padding:.35rem .6rem;border-radius:999px;border:1px solid rgba(255,255,255,.15);font-size:.8rem;color:var(--sub)}
+    .two-col{display:grid;grid-template-columns:1fr 1fr;gap:32px}
+    .list{display:grid;gap:10px}
+    .list li{display:flex;gap:10px;align-items:flex-start}
+    .list li::before{content:"✔";color:var(--ok);margin-top:2px}
+    .testimonial{display:flex;gap:14px}
+    .avatar{width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent-2))}
+    .cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px}
+    footer{padding:50px 0;border-top:1px solid rgba(255,255,255,.06);background:linear-gradient(180deg,rgba(255,255,255,.02),transparent)}
+    .socials{display:flex;gap:12px}
+    .badge{font-weight:700}
+    .scorecard{display:flex;gap:14px;align-items:center}
+    .score{font-size:28px;font-weight:800}
+    .filter-row{display:flex;gap:12px;flex-wrap:wrap}
+    .input, select, textarea{background:#0b122e;color:var(--text);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:10px 12px}
+    .input:focus, select:focus, textarea:focus{outline:2px solid var(--accent-2)}
+    .video{position:relative;padding-top:56.25%;border-radius:16px;overflow:hidden;border:1px solid rgba(255,255,255,.08);background:#000}
+    .video iframe{position:absolute;inset:0;width:100%;height:100%}
+    .mobile-nav{display:none}
+
+    @media (max-width: 980px){
+      .two-col{grid-template-columns:1fr}
+      .kpis{grid-template-columns:1fr 1fr}
+      .cards-3{grid-template-columns:1fr}
+      .cards-2{grid-template-columns:1fr}
+      .nav .links{display:none}
+      .mobile-nav{display:block}
+    }
+  </style>
+  
+  <!-- JSON-LD for SEO -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "EducationalOrganization",
+    "name": "Acme Prep",
+    "url": "https://example.com",
+    "sameAs": [
+      "https://instagram.com/yourhandle",
+      "https://www.youtube.com/@yourchannel",
+      "https://www.linkedin.com/company/yourcompany",
+      "https://facebook.com/yourpage"
+    ],
+    "description": "GRE & TOEFL preparation with expert coaches, mock tests, and personalized study plans.",
+    "logo": "https://via.placeholder.com/256x256.png?text=Logo",
+    "contactPoint": {"@type": "ContactPoint","contactType": "customer support","email": "hello@example.com","telephone": "+91 90000 00000"}
+  }
+  </script>
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <div class="container nav">
+      <div class="logo">
+        <div class="logo-badge">AP</div>
+        <span>Acme Prep</span>
+      </div>
+      <nav class="links">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#results">Success</a>
+        <a href="#testimonials">Testimonials</a>
+        <a href="#blog">Blog</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div>
+        <a class="btn ghost" href="#newsletter">Subscribe</a>
+        <a class="btn primary" href="#schedule">Book Free Demo</a>
+      </div>
+      <button class="mobile-nav btn" onclick="document.querySelector('.links').style.display = document.querySelector('.links').style.display==='block'?'none':'block'">☰</button>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section id="home" class="hero">
+    <div class="container">
+      <span class="chip">GRE • TOEFL • Study Abroad</span>
+      <h1>Start Your GRE & TOEFL Journey with <span style="background:linear-gradient(135deg,var(--accent),var(--accent-2));-webkit-background-clip:text;background-clip:text;color:transparent">India's Trusted Mentors</span></h1>
+      <p>Personalized study plans, high‑impact classes, and mock tests that mirror the real exam. Our students consistently score <strong>GRE 320+</strong> and <strong>TOEFL 110+</strong>.</p>
+      <div class="cta-row">
+        <a class="btn primary" href="#schedule">Book a Free Demo Class</a>
+        <a class="btn" href="#contact">Talk to a Mentor</a>
+        <a class="btn" href="#resources">Download Sample Questions</a>
+        <a class="btn" href="#webinar">Join a Free Webinar</a>
+      </div>
+
+      <div class="kpis">
+        <div class="kpi">
+          <div class="badge">GRE Top Scores</div>
+          <div class="score">320+</div>
+          <div class="muted">Average of our top 25%</div>
+        </div>
+        <div class="kpi">
+          <div class="badge">TOEFL Top Scores</div>
+          <div class="score">110+</div>
+          <div class="muted">Average of our top 25%</div>
+        </div>
+        <div class="kpi">
+          <div class="badge">Students Trained</div>
+          <div class="score">2,000+</div>
+          <div class="muted">Since 2018</div>
+        </div>
+        <div class="kpi">
+          <div class="badge">5★ Reviews</div>
+          <div class="score">1,200+</div>
+          <div class="muted">Across Google & LinkedIn</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about" class="section">
+    <div class="container two-col">
+      <div>
+        <h2>About Us</h2>
+        <p class="muted">Our mission is to empower ambitious students to achieve world‑class exam scores and admissions outcomes through structured learning, precise feedback, and relentless support.</p>
+        <ul class="list">
+          <li>Mission: Deliver data‑driven prep that maximizes scores with minimal friction.</li>
+          <li>Vision: Democratize access to top global universities for every determined student.</li>
+          <li>Why trust us: certified trainers, proven curriculum, transparent results.</li>
+        </ul>
+        <div class="cta-row">
+          <a class="btn" href="#results">See Our Results</a>
+          <a class="btn ghost" href="#team">Meet the Team</a>
+        </div>
+      </div>
+      <div>
+        <img src="https://images.unsplash.com/photo-1523580821042-5bdb3e0b25f1?q=80&w=1400&auto=format&fit=crop" alt="Students studying in a classroom"/>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section id="services" class="section">
+    <div class="container">
+      <h2>Our Services</h2>
+      <p class="muted">Choose a track or mix‑and‑match based on your timeline. All plans include diagnostics, progress analytics, and personal mentorship.</p>
+      <div class="grid cards-3">
+        <div class="card">
+          <h3>GRE Preparation</h3>
+          <ul class="list">
+            <li>Verbal: Text Completion, SE, RC drills</li>
+            <li>Quant: Arithmetic, Algebra, Geometry, Data Interpretation</li>
+            <li>AWA: Issue & Argument writing reviews</li>
+            <li>Full‑length mock tests + analytics</li>
+            <li>Personal coaching & doubt clearing</li>
+          </ul>
+          <div class="cta-row">
+            <a class="btn" href="#schedule">Start GRE Plan</a>
+            <a class="btn ghost" href="#resources">View GRE Guide</a>
+          </div>
+        </div>
+        <div class="card">
+          <h3>TOEFL Preparation</h3>
+          <ul class="list">
+            <li>Speaking: templates, fluency practice, rubric‑based feedback</li>
+            <li>Reading: skimming/scanning & question types</li>
+            <li>Listening: note‑taking strategies</li>
+            <li>Writing: integrated & independent tasks</li>
+            <li>Realistic practice sessions & strategies</li>
+          </ul>
+          <div class="cta-row">
+            <a class="btn" href="#schedule">Start TOEFL Plan</a>
+            <a class="btn ghost" href="#resources">View TOEFL Guide</a>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Study Plans & Mentorship</h3>
+          <ul class="list">
+            <li>Personalized daily/weekly study plans</li>
+            <li>One‑on‑one mentorship</li>
+            <li>Crash courses for tight deadlines</li>
+            <li>University shortlisting (optional)</li>
+            <li>Interview prep & SOP reviews</li>
+          </ul>
+          <div class="cta-row">
+            <a class="btn" href="#schedule">Talk to a Mentor</a>
+            <a class="btn ghost" href="#resources">Download Sample Plan</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Success Stories / Results -->
+  <section id="results" class="section">
+    <div class="container">
+      <h2>Success Stories</h2>
+      <p class="muted">Browse highlights from recent exam cycles. (Personal details blurred/hidden where requested.)</p>
+      <div class="filter-row" style="margin:16px 0 22px">
+        <select id="filterExam" class="input">
+          <option value="all">All Exams</option>
+          <option value="GRE">GRE</option>
+          <option value="TOEFL">TOEFL</option>
+        </select>
+        <select id="filterYear" class="input">
+          <option value="all">All Years</option>
+          <option>2025</option>
+          <option>2024</option>
+          <option>2023</option>
+        </select>
+      </div>
+      <div id="resultsGrid" class="grid cards-3"></div>
+      <div class="cta-row" style="margin-top:18px">
+        <a class="btn" href="#contact">Share Your Score</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section id="testimonials" class="section">
+    <div class="container two-col">
+      <div>
+        <h2>Testimonials</h2>
+        <div class="grid" id="testimonialList">
+          <!-- Testimonials injected by JS -->
+        </div>
+        <div class="cta-row">
+          <a class="btn" href="#submitTestimonial">Submit a Testimonial</a>
+        </div>
+      </div>
+      <div>
+        <div class="video">
+          <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="Video Testimonial" frameborder="0" allowfullscreen></iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Blog / Resources -->
+  <section id="blog" class="section">
+    <div class="container">
+      <h2>Blog & Resources</h2>
+      <p class="muted" id="resources">Study tips, prep strategies, exam updates, and interviews with top scorers.</p>
+      <div class="grid cards-3" id="blogGrid"></div>
+      <div class="cta-row" style="margin-top:18px">
+        <a class="btn" href="#newsletter">Get Weekly Tips</a>
+        <a class="btn ghost" href="https://www.youtube.com/@yourchannel" target="_blank">Watch on YouTube</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Schedule / Calendly -->
+  <section id="schedule" class="section">
+    <div class="container two-col">
+      <div>
+        <h2>Book a Free Demo Class</h2>
+        <p class="muted">Pick a convenient slot. We'll assess your baseline and design a plan to reach your target score.</p>
+        <div class="card">
+          <!-- Replace src with your Calendly embed link -->
+          <div class="video" style="padding-top: 700px;">
+            <iframe src="https://calendly.com/your-calendly/30min?hide_gdpr_banner=1" title="Schedule a Call"></iframe>
+          </div>
+        </div>
+      </div>
+      <div>
+        <h3>Why the demo matters</h3>
+        <ul class="list">
+          <li>Diagnostic mini‑test to identify gaps</li>
+          <li>Step‑by‑step plan with weekly targets</li>
+          <li>Scholarship & application roadmap (optional)</li>
+        </ul>
+        <div class="cta-row">
+          <a class="btn primary" href="#contact">Talk to a Mentor</a>
+          <a class="btn" href="#resources">Download Sample Questions</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Newsletter -->
+  <section id="newsletter" class="section">
+    <div class="container two-col">
+      <div>
+        <h2>Free Weekly Prep Newsletter</h2>
+        <p class="muted">Get vocab drills, quant traps, speaking templates, and exam updates in your inbox.</p>
+        <form id="newsletterForm" class="card" onsubmit="subscribe(event)">
+          <label>Email</label><br/>
+          <input class="input" type="email" name="email" placeholder="you@example.com" required style="width:100%;margin:8px 0 12px"/>
+          <label>Exam Focus</label><br/>
+          <select class="input" name="exam" style="width:100%;margin:8px 0 12px">
+            <option>GRE</option>
+            <option>TOEFL</option>
+            <option>Both</option>
+          </select>
+          <button class="btn primary" type="submit">Subscribe</button>
+          <small class="muted" id="newsletterMsg" style="display:block;margin-top:8px"></small>
+        </form>
+      </div>
+      <div>
+        <img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?q=80&w=1400&auto=format&fit=crop" alt="Group class photo"/>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="section">
+    <div class="container two-col">
+      <div>
+        <h2>Contact Us</h2>
+        <p class="muted">Questions, admissions help, or custom plans? We’re one message away.</p>
+        <form id="contactForm" class="card" onsubmit="sendInquiry(event)">
+          <div style="display:grid;gap:10px;grid-template-columns:1fr 1fr">
+            <input class="input" name="name" placeholder="Your name" required />
+            <input class="input" name="phone" placeholder="Phone / WhatsApp" required />
+          </div>
+          <input class="input" name="email" placeholder="Email" type="email" required style="margin-top:10px" />
+          <select class="input" name="exam" style="margin-top:10px">
+            <option>GRE</option><option>TOEFL</option><option>Both</option>
+          </select>
+          <textarea class="input" name="message" rows="4" placeholder="Tell us about your goals"></textarea>
+          <div class="cta-row">
+            <button class="btn primary" type="submit">Request Callback</button>
+            <a class="btn" target="_blank" href="https://wa.me/919000000000?text=Hi%20Acme%20Prep%2C%20I%20want%20to%20prepare%20for%20GRE%2FTOEFL">Chat on WhatsApp</a>
+          </div>
+          <small class="muted" id="contactMsg"></small>
+        </form>
+      </div>
+      <div>
+        <div class="card">
+          <h3>Reach us</h3>
+          <p>Email: <a href="mailto:hello@example.com">hello@example.com</a><br/> Phone: <a href="tel:+919000000000">+91 90000 00000</a></p>
+          <div class="video" style="padding-top:300px">
+            <!-- Map embed placeholder -->
+            <iframe title="Map" src="https://www.google.com/maps?q=Hyderabad&t=&z=12&ie=UTF8&iwloc=&output=embed"></iframe>
+          </div>
+        </div>
+        <div class="card" id="submitTestimonial" style="margin-top:16px">
+          <h3>Submit a Testimonial</h3>
+          <form onsubmit="submitTestimonial(event)">
+            <input class="input" name="name" placeholder="Your name (optional)" />
+            <input class="input" name="exam" placeholder="Exam (GRE/TOEFL)" required style="margin-top:8px"/>
+            <input class="input" name="score" placeholder="Score (e.g., GRE 324 / TOEFL 112)" required style="margin-top:8px"/>
+            <textarea class="input" name="quote" rows="3" placeholder="Your feedback" style="margin-top:8px"></textarea>
+            <button class="btn" type="submit" style="margin-top:10px">Submit</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Social / Footer -->
+  <footer>
+    <div class="container">
+      <div class="two-col">
+        <div>
+          <div class="logo" style="margin-bottom:8px">
+            <div class="logo-badge">AP</div>
+            <span>Acme Prep</span>
+          </div>
+          <p class="muted">Follow us for daily tips and success stories.</p>
+          <div class="socials">
+            <a class="btn" href="https://instagram.com/yourhandle" target="_blank">Instagram</a>
+            <a class="btn" href="https://www.youtube.com/@yourchannel" target="_blank">YouTube</a>
+            <a class="btn" href="https://www.linkedin.com/company/yourcompany" target="_blank">LinkedIn</a>
+            <a class="btn" href="https://facebook.com/yourpage" target="_blank">Facebook</a>
+            <a class="btn" href="https://wa.me/919000000000" target="_blank">WhatsApp</a>
+          </div>
+        </div>
+        <div>
+          <h4>Quick Links</h4>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+            <a href="#services">Services</a>
+            <a href="#results">Results</a>
+            <a href="#blog">Blog</a>
+            <a href="#schedule">Schedule</a>
+            <a href="#newsletter">Newsletter</a>
+            <a href="#contact">Contact</a>
+          </div>
+        </div>
+      </div>
+      <p class="muted" style="margin-top:16px">© <span id="yr"></span> Acme Prep. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    // Demo datasets (replace with real data / CMS)
+    const results = [
+      {exam:'GRE', year:2025, name:'Aarav (optional)', score:'325', img:'https://via.placeholder.com/640x360.png?text=GRE+Scorecard', note:'Personal details blurred.'},
+      {exam:'TOEFL', year:2025, name:'Diya', score:'112', img:'https://via.placeholder.com/640x360.png?text=TOEFL+Scorecard', note:'Personal details blurred.'},
+      {exam:'GRE', year:2024, name:'Rahul', score:'322', img:'https://via.placeholder.com/640x360.png?text=GRE+Scorecard', note:''},
+      {exam:'TOEFL', year:2024, name:'Sneha', score:'114', img:'https://via.placeholder.com/640x360.png?text=TOEFL+Scorecard', note:''},
+      {exam:'GRE', year:2023, name:'Ishan', score:'330', img:'https://via.placeholder.com/640x360.png?text=GRE+Scorecard', note:''}
+    ];
+
+    const testimonials = [
+      {name:'Sneha • TOEFL 114', quote:'Speaking templates + timed feedback = massive boost.', avatar:''},
+      {name:'Rahul • GRE 322', quote:'Quant drills were on point. Analytics made it easy to focus.', avatar:''},
+      {name:'Diya • TOEFL 112', quote:'Weekly mentorship kept me consistent. Loved the mocks!', avatar:''}
+    ];
+
+    const blog = [
+      {title:'GRE Quant: 10 traps to avoid', href:'#', tag:'GRE'},
+      {title:'TOEFL Speaking: 45‑sec template', href:'#', tag:'TOEFL'},
+      {title:'AWA Issue: scoring rubric decoded', href:'#', tag:'GRE'}
+    ];
+
+    function renderResults(){
+      const ex = document.getElementById('filterExam').value;
+      const yr = document.getElementById('filterYear').value;
+      const grid = document.getElementById('resultsGrid');
+      grid.innerHTML='';
+      results.filter(r => (ex==='all'||r.exam===ex) && (yr==='all'||String(r.year)===yr))
+        .forEach(r=>{
+          const el = document.createElement('div');
+          el.className='card';
+          el.innerHTML=`
+            <div class="scorecard">
+              <img src="${r.img}" alt="${r.exam} scorecard" style="width:120px;height:80px;object-fit:cover;filter:blur(1px)"/>
+              <div>
+                <div class="badge">${r.exam} • ${r.year}</div>
+                <div class="score">${r.score}</div>
+                <div class="muted">${r.name||''} ${r.note?('• '+r.note):''}</div>
+              </div>
+            </div>
+          `;
+          grid.appendChild(el);
+        });
+    }
+
+    function renderTestimonials(){
+      const list = document.getElementById('testimonialList');
+      list.innerHTML='';
+      testimonials.forEach(t=>{
+        const el=document.createElement('div');
+        el.className='card testimonial';
+        el.innerHTML=`<div class="avatar"></div><div><strong>${t.name}</strong><p class="muted">“${t.quote}”</p></div>`;
+        list.appendChild(el);
+      })
+    }
+
+    function renderBlog(){
+      const grid = document.getElementById('blogGrid');
+      blog.forEach(p=>{
+        const el=document.createElement('a');
+        el.href=p.href; el.className='card'; el.style.display='block';
+        el.innerHTML=`<span class="chip">${p.tag}</span><h3 style="margin:8px 0">${p.title}</h3><p class="muted">Read guide →</p>`;
+        grid.appendChild(el);
+      })
+    }
+
+    function subscribe(e){
+      e.preventDefault();
+      const form=new FormData(e.target);
+      // Replace with your email service or backend endpoint
+      localStorage.setItem('newsletter:'+form.get('email'), JSON.stringify(Object.fromEntries(form)));
+      document.getElementById('newsletterMsg').textContent='Thanks! Check your inbox for a confirmation email.';
+      e.target.reset();
+    }
+
+    function sendInquiry(e){
+      e.preventDefault();
+      const form=new FormData(e.target);
+      const payload=Object.fromEntries(form);
+      // Replace with your backend (Formspree/email API)
+      console.log('Inquiry submitted', payload);
+      document.getElementById('contactMsg').textContent='Thanks! We will call you within 24 hours.';
+      e.target.reset();
+    }
+
+    function submitTestimonial(e){
+      e.preventDefault();
+      const form=new FormData(e.target);
+      const t={name:form.get('name')||'Student', quote:form.get('quote')||'', avatar:'', exam:form.get('exam'), score:form.get('score')};
+      testimonials.unshift({name:`${t.name} • ${t.exam} ${t.score}`, quote:t.quote, avatar:''});
+      renderTestimonials();
+      e.target.reset();
+      alert('Thank you! Your testimonial has been received.');
+    }
+
+    document.getElementById('filterExam').addEventListener('change', renderResults);
+    document.getElementById('filterYear').addEventListener('change', renderResults);
+
+    // Boot
+    document.getElementById('yr').textContent=new Date().getFullYear();
+    renderResults();
+    renderTestimonials();
+    renderBlog();
+  </script>
+</body>
+</html>
